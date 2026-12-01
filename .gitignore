@@ -8,3 +8,8 @@ Thumbs.db
 
 # Dependencies (none currently — standalone HTML)
 node_modules/
+
+# SilicaLab build artifacts
+SilicaLab_work/*.zip
+__pycache__/
+*.sqlite3

@@ -1,0 +1,47 @@
+[
+  {
+    "file": "SupplementaryData_SilicaPolymerization.xlsx",
+    "sha256": "6e8d65f177305e1bc95b5effb2124bc1f32af94422a66454c1918bf3785226dc",
+    "matches_original_zip": true
+  },
+  {
+    "file": "benchmark_curves.csv",
+    "sha256": "72f1b1eca93ff280c0c3fe344fb535701f00adc61dbb7648a1f92d868300f99a",
+    "matches_original_zip": true
+  },
+  {
+    "file": "benchmark_summary.csv",
+    "sha256": "dfcbda8ca007af2ec9e1a3d0c6dff4407c0bb6a8e5f57e02240b982342ce272b",
+    "matches_original_zip": true
+  },
+  {
+    "file": "dataset_inventory.csv",
+    "sha256": "4ac445ec37a10a4c8a6d624d34dd115818b7b017d29c3fc82f700044e183f7eb",
+    "matches_original_zip": true
+  },
+  {
+    "file": "example_experiment_SYNTHETIC.csv",
+    "sha256": "0e7b44ccf9e2e9db246e5bea131a92defa1e40bfe2b57215f97fb48b2b53e223",
+    "matches_original_zip": true
+  },
+  {
+    "file": "example_product_screen_SYNTHETIC.csv",
+    "sha256": "ab2e7853363b29707aafcf09fffbf06b0728457d04d3dd49bbfb151c62cbe7ac",
+    "matches_original_zip": true
+  },
+  {
+    "file": "extended_benchmark_curves.csv",
+    "sha256": "205fa6da4229f78447fa9d9c6f221a2e05ae1edd23ba6fa47490ab3f88e2b2e8",
+    "matches_original_zip": true
+  },
+  {
+    "file": "extended_benchmark_summary.csv",
+    "sha256": "fd098d23f8e0df55737bdfce967ae551e3f17bf5db6ece4b43c91a6aeb2c21f0",
+    "matches_original_zip": true
+  },
+  {
+    "file": "fit_multiplier.txt",
+    "sha256": "13dc445f4734064043a6907d637bd9bc55cd9b662c22d0581e1c54981097f2ca",
+    "matches_original_zip": true
+  }
+]

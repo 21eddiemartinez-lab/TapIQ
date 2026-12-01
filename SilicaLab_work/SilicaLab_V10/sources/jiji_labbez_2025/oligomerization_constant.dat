@@ -1,0 +1,16 @@
+# dimer oligomerization constant
+2 H4SiO4 = H6Si2O7 + H2O
+    log_k    1.3000
+
+# trimer-lin oligomerization constant
+3 H4SiO4 = H8Si3O10 + 2 H2O
+    log_k    3.6200
+
+# trimer-cyc oligomerization constant
+3 H4SiO4 = H6Si3O9 + 3 H2O
+    log_k    3.7900
+
+# tetramer oligomerization constant
+4 H4SiO4 = H8Si4O12 + 4 H2O
+    log_k    5.5130
+

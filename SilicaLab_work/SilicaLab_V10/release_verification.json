@@ -1,0 +1,12 @@
+{
+  "version": {
+    "version": "0.9",
+    "build": "kinetic-assay-research"
+  },
+  "url": "http://127.0.0.1:60137",
+  "launcher": "OPEN_SILICALAB_V09.bat executed successfully on Windows",
+  "default_remaining_mg_L": 205.35233682167933,
+  "exact_constants_monomer_mg_L": 217.15363792197095,
+  "tests_passed": 51,
+  "frontend_syntax": "index.html and assay.html passed Node syntax check"
+}

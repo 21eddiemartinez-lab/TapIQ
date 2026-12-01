@@ -1,0 +1,122 @@
+[
+  {
+    "sample_id": "SYNTHETIC_untreated",
+    "replicate": 1,
+    "settings": {
+      "total": 250,
+      "fast": 100,
+      "slow": 100,
+      "nonreactive": 50,
+      "k_fast": 0.42,
+      "k_slow": 0.03,
+      "baseline": 0.01,
+      "noise_sd": 0.0005,
+      "random_seed": 101,
+      "interval": 0.25,
+      "duration": 30,
+      "slope": 0.02,
+      "intercept": 0,
+      "dilution": 10
+    }
+  },
+  {
+    "sample_id": "SYNTHETIC_untreated",
+    "replicate": 2,
+    "settings": {
+      "total": 250,
+      "fast": 100,
+      "slow": 100,
+      "nonreactive": 50,
+      "k_fast": 0.42,
+      "k_slow": 0.03,
+      "baseline": 0.01,
+      "noise_sd": 0.0005,
+      "random_seed": 102,
+      "interval": 0.25,
+      "duration": 30,
+      "slope": 0.02,
+      "intercept": 0,
+      "dilution": 10
+    }
+  },
+  {
+    "sample_id": "SYNTHETIC_untreated",
+    "replicate": 3,
+    "settings": {
+      "total": 250,
+      "fast": 100,
+      "slow": 100,
+      "nonreactive": 50,
+      "k_fast": 0.42,
+      "k_slow": 0.03,
+      "baseline": 0.01,
+      "noise_sd": 0.0005,
+      "random_seed": 103,
+      "interval": 0.25,
+      "duration": 30,
+      "slope": 0.02,
+      "intercept": 0,
+      "dilution": 10
+    }
+  },
+  {
+    "sample_id": "SYNTHETIC_dosed",
+    "replicate": 1,
+    "settings": {
+      "total": 250,
+      "fast": 81.84807511470954,
+      "slow": 150,
+      "nonreactive": 18.15192488529044,
+      "k_fast": 0.42,
+      "k_slow": 0.03,
+      "baseline": 0.01,
+      "noise_sd": 0.0005,
+      "random_seed": 101,
+      "interval": 0.25,
+      "duration": 30,
+      "slope": 0.02,
+      "intercept": 0,
+      "dilution": 10
+    }
+  },
+  {
+    "sample_id": "SYNTHETIC_dosed",
+    "replicate": 2,
+    "settings": {
+      "total": 250,
+      "fast": 81.84807511470954,
+      "slow": 150,
+      "nonreactive": 18.15192488529044,
+      "k_fast": 0.42,
+      "k_slow": 0.03,
+      "baseline": 0.01,
+      "noise_sd": 0.0005,
+      "random_seed": 102,
+      "interval": 0.25,
+      "duration": 30,
+      "slope": 0.02,
+      "intercept": 0,
+      "dilution": 10
+    }
+  },
+  {
+    "sample_id": "SYNTHETIC_dosed",
+    "replicate": 3,
+    "settings": {
+      "total": 250,
+      "fast": 81.84807511470954,
+      "slow": 150,
+      "nonreactive": 18.15192488529044,
+      "k_fast": 0.42,
+      "k_slow": 0.03,
+      "baseline": 0.01,
+      "noise_sd": 0.0005,
+      "random_seed": 103,
+      "interval": 0.25,
+      "duration": 30,
+      "slope": 0.02,
+      "intercept": 0,
+      "dilution": 10
+    }
+  }
+]

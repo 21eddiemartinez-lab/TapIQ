@@ -1,0 +1,32 @@
+[
+  {
+    "file": "README.md",
+    "md5": "md5:7dbfcbad15ef80ab5b8cb5404e8d329b",
+    "sha256": "c3ae2264fd725e34052c37d5b353da8487d68d4560d8ce84de64bc4b1b422705",
+    "url": "https://zenodo.org/api/records/17791184/files/README.md/content"
+  },
+  {
+    "file": "logK_I_0.6.dat",
+    "md5": "md5:1d33cdf35b3b728247e8903584c87ff3",
+    "sha256": "516b63dfaea3394ca106001b42168b2eb0b02ff15687aa9415a44f52345b4c83",
+    "url": "https://zenodo.org/api/records/17791184/files/logK_I_0.6.dat/content"
+  },
+  {
+    "file": "oligomerization_constant.dat",
+    "md5": "md5:f30784ab3fdcde69742850ac623b42a0",
+    "sha256": "838f1a46c12bfc4282fedf63887647687a6e0a863bce73b8473dd6b96d0e448a",
+    "url": "https://zenodo.org/api/records/17791184/files/oligomerization_constant.dat/content"
+  },
+  {
+    "file": "parameter_file.dat",
+    "md5": "md5:0c499ba4695da963c68492d4194a2c92",
+    "sha256": "47c291e60b908aa275c1e0c3eb136be21519f01095c7362326b5a67adf012cc7",
+    "url": "https://zenodo.org/api/records/17791184/files/parameter_file.dat/content"
+  },
+  {
+    "file": "pkeff_generator.py",
+    "md5": "md5:c01c870968e0c04436336abdf12eb17a",
+    "sha256": "d7284df837794f2150e57dac6d63e10b0a5fff07332539e81e117587d2a0a5b3",
+    "url": "https://zenodo.org/api/records/17791184/files/pkeff_generator.py/content"
+  }
+]

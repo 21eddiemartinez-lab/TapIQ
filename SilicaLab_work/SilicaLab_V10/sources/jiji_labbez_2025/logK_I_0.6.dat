@@ -1,0 +1,79 @@
+# dimer oligomerization constant
+2 H4SiO4 = H6Si2O7 + H2O
+    log_k    1.3000
+
+# trimer-lin oligomerization constant
+3 H4SiO4 = H8Si3O10 + 2 H2O
+    log_k    3.6200
+
+# trimer-cyc oligomerization constant
+3 H4SiO4 = H6Si3O9 + 3 H2O
+    log_k    3.7900
+
+# tetramer oligomerization constant
+4 H4SiO4 = H8Si4O12 + 4 H2O
+    log_k    5.5130
+
+
+H4SiO4 = H3SiO4- + H+
+    log_k    -9.81523
+
+H3SiO4- = H2SiO4-2 + H+
+    log_k    -12.95914
+
+H6Si2O7 = H5Si2O7- + H+
+    log_k    -9.37586
+
+H5Si2O7- = H4Si2O7-2 + H+
+    log_k    -10.76244
+
+H4Si2O7-2 = H3Si2O7-3 + H+
+    log_k    -13.38512
+
+H3Si2O7-3 = H2Si2O7-4 + H+
+    log_k    -14.68726
+
+H8Si3O10 = H7Si3O10- + H+
+    log_k    -9.07277
+
+H7Si3O10- = H6Si3O10-2 + H+
+    log_k    -10.14787
+
+H6Si3O10-2 = H5Si3O10-3 + H+
+    log_k    -11.40990
+
+H5Si3O10-3 = H4Si3O10-4 + H+
+    log_k    -13.55284
+
+H4Si3O10-4 = H3Si3O10-5 + H+
+    log_k    -14.49959
+
+H6Si3O9 = H5Si3O9- + H+
+    log_k    -9.31928
+
+H5Si3O9- = H4Si3O9-2 + H+
+    log_k    -10.60144
+
+H4Si3O9-2 = H3Si3O9-3 + H+
+    log_k    -11.90458
+
+H3Si3O9-3 = H2Si3O9-4 + H+
+    log_k    -14.13144
+
+H8Si4O12 = H7Si4O12- + H+
+    log_k    -9.04601
+
+H7Si4O12- = H6Si4O12-2 + H+
+    log_k    -10.17631
+
+H6Si4O12-2 = H5Si4O12-3 + H+
+    log_k    -11.32439
+
+H5Si4O12-3 = H4Si4O12-4 + H+
+    log_k    -12.44468
+
+H4Si4O12-4 = H3Si4O12-5 + H+
+    log_k    -14.38305
+
+H3Si4O12-5 = H2Si4O12-6 + H+
+    log_k    -15.38639

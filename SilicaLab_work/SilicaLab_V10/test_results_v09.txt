@@ -1,0 +1,63 @@
+test_below_equilibrium (test_app.AppTests.test_below_equilibrium) ... ok
+test_bench (test_app.AppTests.test_bench) ... ok
+test_fit (test_app.AppTests.test_fit) ... ok
+test_invalid (test_app.AppTests.test_invalid) ... ok
+test_sim (test_app.AppTests.test_sim) ... ok
+test_sweep (test_app.AppTests.test_sweep) ... ok
+test_calibration (test_assay.AssayTests.test_calibration) ... ok
+test_dilution_and_units (test_assay.AssayTests.test_dilution_and_units) ... ok
+test_fixed_recovery_across_intervals (test_assay.AssayTests.test_fixed_recovery_across_intervals) ... ok
+test_mass_and_time_zero (test_assay.AssayTests.test_mass_and_time_zero) ... ok
+test_noise_uncertainty (test_assay.AssayTests.test_noise_uncertainty) ... ok
+test_one_component (test_assay.AssayTests.test_one_component) ... ok
+test_reject_invalid (test_assay.AssayTests.test_reject_invalid) ... ok
+test_reject_mixed_ages (test_assay.AssayTests.test_reject_mixed_ages) ... ok
+test_replicates_metadata_and_total (test_assay.AssayTests.test_replicates_metadata_and_total) ... ok
+test_same_endpoint (test_assay.AssayTests.test_same_endpoint) ... ok
+test_total_cap (test_assay.AssayTests.test_total_cap) ... ok
+test_unidentifiable_rates (test_assay.AssayTests.test_unidentifiable_rates) ... ok
+test_variable_recovery (test_assay.AssayTests.test_variable_recovery) ... ok
+test_zero_reactive (test_assay.AssayTests.test_zero_reactive) ... ok
+test_enriched (test_behavior.BehaviorTests.test_enriched) ... ok
+test_mass (test_behavior.BehaviorTests.test_mass) ... ok
+test_no_transformation (test_behavior.BehaviorTests.test_no_transformation) ... ok
+test_atomic_duplicate (test_decision.Tests.test_atomic_duplicate) ... ok
+test_delete (test_decision.Tests.test_delete) ... ok
+test_incomplete (test_decision.Tests.test_incomplete) ... ok
+test_matrix_guard (test_decision.Tests.test_matrix_guard) ... ok
+test_persistence_and_inhibition (test_decision.Tests.test_persistence_and_inhibition) ... ok
+test_shortlist (test_decision.Tests.test_shortlist) ... ok
+test_weak_control (test_decision.Tests.test_weak_control) ... ok
+test_benchmark (test_http_v09.HttpTests.test_benchmark) ... 127.0.0.1 - - [01/Dec/2026 11:55:55] "GET /api/audit HTTP/1.1" 200 -
+ok
+test_forward_and_fit_roundtrip (test_http_v09.HttpTests.test_forward_and_fit_roundtrip) ... 127.0.0.1 - - [01/Dec/2026 11:55:56] "POST /api/assay/forward HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:55:56] "POST /api/assay/fit HTTP/1.1" 200 -
+ok
+test_invalid_mass_returns_400 (test_http_v09.HttpTests.test_invalid_mass_returns_400) ... 127.0.0.1 - - [01/Dec/2026 11:55:56] "POST /api/assay/forward HTTP/1.1" 400 -
+ok
+test_pages_and_version (test_http_v09.HttpTests.test_pages_and_version) ... 127.0.0.1 - - [01/Dec/2026 11:55:56] "GET /assay HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:55:56] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:55:56] "GET /api/version HTTP/1.1" 200 -
+ok
+test_constant_area_analytic_solution (test_numerics_v09.NumericalVerification.test_constant_area_analytic_solution) ... ok
+test_independent_solver_convergence (test_numerics_v09.NumericalVerification.test_independent_solver_convergence) ... ok
+test_v08_reference (test_numerics_v09.NumericalVerification.test_v08_reference) ... ok
+test_bad_bounds (test_planning.PlanningTests.test_bad_bounds) ... ok
+test_comparison (test_planning.PlanningTests.test_comparison) ... ok
+test_invalid_comparison (test_planning.PlanningTests.test_invalid_comparison) ... ok
+test_maps (test_planning.PlanningTests.test_maps) ... ok
+test_archived_checksums (test_sources_v09.SourceTests.test_archived_checksums) ... ok
+test_deprotonation_transcription (test_sources_v09.SourceTests.test_deprotonation_transcription) ... ok
+test_exact_constants (test_sources_v09.SourceTests.test_exact_constants) ... ok
+test_source_change_preserves_mass (test_sources_v09.SourceTests.test_source_change_preserves_mass) ... ok
+test_balance (test_speciation.SpeciesTests.test_balance) ... ok
+test_charge (test_speciation.SpeciesTests.test_charge) ... ok
+test_dimer_mass_action (test_speciation.SpeciesTests.test_dimer_mass_action) ... ok
+test_domain (test_speciation.SpeciesTests.test_domain) ... ok
+test_geometry (test_speciation.SpeciesTests.test_geometry) ... ok
+test_seed_not_counted (test_speciation.SpeciesTests.test_seed_not_counted) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 5.017s
+
+OK

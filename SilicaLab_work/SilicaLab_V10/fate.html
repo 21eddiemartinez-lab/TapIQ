@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SilicaLab V0.10 · Silica fate</title>
+<style>
+:root{--ink:#203747;--muted:#5c707e;--blue:#176c9a;--teal:#16857e;--gold:#a8741f;--red:#b04848;--gray:#7f8f99;--line:#dce5eb;--bg:#f2f6f8;--card:#fff;--soft:#f7fafb}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#142b3c;color:#fff;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+header h1{font-size:23px;margin:0;letter-spacing:-.4px}
+header .tag{color:#b7cbd7;font-size:14px}
+header nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+header a{color:#bce5fa;font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:14px 0}
+.step{display:flex;gap:12px;align-items:baseline;margin:0 0 6px}
+.step b{background:var(--blue);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+h2{font-size:21px;margin:0}
+h3{font-size:16px;margin:16px 0 6px}
+p{margin:6px 0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 18px}
+label{display:block;font-weight:600;font-size:14px;margin-top:4px}
+.hint{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+input,select,textarea{width:100%;padding:8px 9px;border:1px solid #b9c9d3;border-radius:5px;font:inherit;background:#fff;color:inherit}
+textarea{min-height:120px;font-family:Consolas,monospace;font-size:13px}
+button{font:inherit;padding:8px 14px;border-radius:5px;border:1px solid #9bb3c2;background:#fff;color:var(--ink);cursor:pointer}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+button:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.2px;border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:1px;text-transform:uppercase}
+.c-input{background:#e7f0f7;color:#1d5c84}.c-assumed{background:#fbefdc;color:#83560f}.c-predicted{background:#e2f3f1;color:#0f6b65}
+.c-inferred{background:#ece9f7;color:#4f3f8e}.c-unavailable,.c-not{background:#f4e3e3;color:#8c3434}
+.headline{border-left:4px solid var(--blue);background:var(--soft);padding:12px 14px;border-radius:0 6px 6px 0;font-size:15.5px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.metric{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--soft)}
+.metric small{display:block;color:var(--muted);font-size:12.5px}
+.metric strong{font-size:20px;display:block}
+.warn{background:#fff7e8;border:1px solid #f0d7a7;border-radius:6px;padding:10px 14px;margin:10px 0}
+.warn li{margin:3px 0}
+.error{display:none;background:#fdecec;border:1px solid #e3a8a8;color:#7d1f1f;border-radius:6px;padding:10px 14px;margin:10px 0;position:sticky;top:6px;z-index:5}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+svg.chart{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:4px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.legend i.band{height:10px;border:0;opacity:.35}
+.legend i.dash{border-top-style:dashed}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+.guide{background:#eef6fb;border:1px solid #c9e0ee}
+.guide ol{margin:6px 0 4px 20px;padding:0}
+.bar{display:flex;height:34px;border-radius:5px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;white-space:nowrap;overflow:hidden}
+.twoclocks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.clock{border:1px dashed #a9bfcc;border-radius:6px;padding:10px 12px}
+.hidden{display:none}
+@media (max-width:700px){.twoclocks{grid-template-columns:1fr}header nav{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>SilicaLab <span class="tag">V0.10</span></h1><span class="tag">Silica fate simulator · local computation</span></div>
+  <nav><a href="/assay">Measurement lab (assay colour curves) →</a><a href="/advanced">Advanced research tools →</a></nav>
+</header>
+<main>
+<div id="error" class="error" role="alert"></div>
+
+<section class="card">
+  <h2>If I start with this much dissolved silica in this water, what happens over time — and what would my silica test read?</h2>
+  <p class="muted">Work through the four steps. Every number is labelled as something <span class="chip c-input">you supply</span>, an <span class="chip c-assumed">assumption</span>, a <span class="chip c-predicted">model prediction</span>, a value <span class="chip c-inferred">inferred by mass balance</span>, or <span class="chip c-unavailable">unavailable</span>.</p>
+  <details class="card guide" id="guided" open>
+    <summary>Guided first experiment: “I start with 250 mg/L silica at pH 7 and 25 °C. What happens over 24 hours?”</summary>
+    <ol>
+      <li><b>The question.</b> Silica above its solubility can slowly join together (polymerize) into larger species and tiny particles. We ask how much stays dissolved and reactive after 24 h.</li>
+      <li><b>What to do.</b> Click <b>Load guided example</b>, then <b>Predict changes over time</b>. The inputs are 250 mg/L <i>as SiO₂</i> total silica, pH 7, 25 °C, ionic strength 0.1 mol/kg, 24 h.</li>
+      <li><b>Read the graph.</b> The horizontal axis is <i>aging time</i> in hours (how long the water sits). The vertical axis is silica concentration. The blue line is reactive silica predicted by the model; the shaded band shows how it shifts if one unmeasured assumption (the “seed”) is 10× smaller or larger. The teal line is silica that has converted to polymerized/colloidal forms, calculated as the difference. The grey dashed line is the total, which never changes. The dotted line is the solubility the reactive silica would eventually approach.</li>
+      <li><b>Accounting.</b> At every time: total = reactive + converted + any non-reactive silica present at the start. The bar under the graph shows this split; the “mass balance error” column in the table should be 0.</li>
+      <li><b>What is supported.</b> The water is supersaturated (about 2× solubility), but at 250 mg/L the model predicts almost no change in 24 h: conversion typically starts after a slow “induction period”. Read the support checks: 250 mg/L is <i>below</i> every literature experiment used to test this model (they start near 400 mg/L or higher), so the timing of the onset is an extrapolation.</li>
+      <li><b>What remains uncertain or unavailable.</b> How much silica is in small dissolved oligomers over time, particle size and number, and anything deposited on surfaces are not predicted. Whether your own assay would read exactly the model’s “reactive silica” depends on your method (Step 3). Step 4 is where a real measurement tests the prediction.</li>
+    </ol>
+    <div class="row"><button id="loadGuided">Load guided example</button></div>
+  </details>
+</section>
+
+<section class="card" id="step1">
+  <div class="step"><b>1</b><h2>Define my starting water</h2></div>
+  <p class="muted">All calculations run internally in mg/L <i>as SiO₂</i>. Choose the basis your data use; results are shown in the same basis.</p>
+  <div class="grid">
+    <div><label for="unit">Concentration basis</label>
+      <select id="unit"><option value="mg/L SiO2">mg/L as SiO₂ (silica)</option><option value="mg/L Si">mg/L as Si (silicon)</option><option value="mmol/L">mmol/L Si</option></select>
+      <p class="hint">The same silica is 2.14× larger as SiO₂ than as Si (60.08 ÷ 28.09). Check your lab report or standard label.</p></div>
+    <div><label for="total">Starting total silica <span class="chip c-input">you supply</span></label>
+      <input id="total" type="number" step="any" min="0" value="250">
+      <p class="hint" id="conversion"></p></div>
+    <div><label for="initial_reactive">Initial reactive silica (optional) <span class="chip c-assumed" id="reactiveChip">assumed = total</span></label>
+      <input id="initial_reactive" type="number" step="any" min="0" placeholder="Blank: assume all is reactive">
+      <p class="hint">“Reactive” means silica that develops colour quickly in a molybdate test (mostly dissolved monomer). Leave blank for freshly prepared dissolved silica. If your water may already contain colloids, measure reactive silica at the start and enter it.</p></div>
+    <div><label for="ph">pH <span class="chip c-input">you supply</span></label><input id="ph" type="number" step="0.01" value="7">
+      <p class="hint">Held constant during aging (closed bottle, buffered). Allowed 2.48–9.65.</p></div>
+    <div><label for="temp">Temperature (°C) <span class="chip c-input">you supply</span></label><input id="temp" type="number" step="0.1" value="25">
+      <p class="hint">Published data cover 23–80 °C. Solubility rises with temperature.</p></div>
+    <div><label for="ionic">Ionic strength (mol/kg) <span class="chip c-input">you supply</span></label><input id="ionic" type="number" step="0.001" value="0.1">
+      <p class="hint">A measure of dissolved salt. 0.1 mol/kg ≈ 5.8 g NaCl per kg water. Published data: 0.01–0.53.</p></div>
+    <div><label for="hours">Aging duration (hours)</label><input id="hours" type="number" step="any" value="24">
+      <p class="hint">How long the water sits before you sample it (up to 720 h).</p></div>
+  </div>
+  <details><summary>Advanced model settings (leave unchanged unless you know why)</summary>
+    <div class="grid">
+      <div><label for="seed">Effective seed offset (mg/L) <span class="chip c-assumed">assumed</span></label><input id="seed" type="number" step="any" value="0.1">
+        <p class="hint">A small, unmeasured amount of starting surface that lets conversion begin. It mainly controls <i>when</i> conversion starts. Results always show it ÷10 and ×10.</p></div>
+      <div><label for="mult">Rate multiplier <span class="chip c-assumed">assumed</span></label><input id="mult" type="number" step="any" value="1">
+        <p class="hint">1 = published rate law. Other values are what-if scenarios, not calibrations.</p></div>
+    </div>
+  </details>
+  <div class="row"><button id="run" class="primary">Predict changes over time</button></div>
+</section>
+
+<section class="card hidden" id="step2">
+  <div class="step"><b>2</b><h2>Predict what changes over time <span class="chip c-predicted">model prediction</span></h2></div>
+  <p class="headline" id="headline"></p>
+  <div class="metrics" id="metrics"></div>
+  <div class="row"><label for="xscale" style="margin:0">Aging-time axis</label><select id="xscale" style="width:auto"><option value="linear">Linear hours</option><option value="log">Logarithmic (shows early times)</option></select>
+    <button id="exportFate">Export results CSV</button><button id="exportFateJson">Export full JSON</button></div>
+  <div id="fateChart"></div>
+  <h3>How the starting silica is accounted for</h3>
+  <div class="row"><label for="atTime" style="margin:0">At aging time</label><select id="atTime" style="width:auto"></select></div>
+  <div id="accounting"></div>
+  <div class="scroll" id="checkpointTable"></div>
+  <h3>What each silica category means here</h3>
+  <div class="scroll" id="categories"></div>
+  <div id="oligomers"></div>
+  <h3>How well supported is this prediction?</h3>
+  <div class="scroll" id="checks"></div>
+  <div id="neighbours"></div>
+  <div class="warn"><ul id="fateWarnings"></ul></div>
+</section>
+
+<section class="card hidden" id="step3">
+  <div class="step"><b>3</b><h2>Explore what my assay would measure</h2></div>
+  <div class="twoclocks">
+    <div class="clock"><b>Clock 1 — aging time (hours).</b> How long the water sat before sampling. Step 2 predicts the silica amounts at each aging time.</div>
+    <div class="clock"><b>Clock 2 — assay time (minutes).</b> Time after molybdate reagent is added to <i>one</i> sample. Colour develops as silica reacts; the reading depends on when you read it.</div>
+  </div>
+  <p class="muted small">What is defensible: the model’s reactive silica is the quantity the published experiments measured as “monomeric” silica with molybdate. What is not known: how fast converted (polymerized/colloidal) silica develops colour in <i>your</i> assay. So this step gives a <b>range</b> of possible readings rather than one number, unless you add an explicit assumption.</p>
+  <div class="grid">
+    <div><label for="ageSel">Sample taken at aging time</label><select id="ageSel"></select></div>
+    <div><label for="k_reactive">Colour-development rate of reactive silica (min⁻¹)</label><input id="k_reactive" type="number" step="any" value="0.42">
+      <p class="hint">Higher = faster colour. Measure it with fresh standards in your own method.</p></div>
+    <div><label for="rate_source">Where does that rate come from?</label><select id="rate_source"><option value="illustrative">Illustrative literature value — not my assay</option><option value="calibrated">Measured for my reagent, wavelength and matrix</option></select></div>
+    <div><label for="assay_duration_min">Assay reading window (minutes)</label><input id="assay_duration_min" type="number" step="any" value="30"></div>
+    <div><label for="k_other">Optional: assumed rate for converted silica (min⁻¹) <span class="chip c-assumed">your assumption</span></label><input id="k_other" type="number" step="any" placeholder="Blank = unknown (show range only)">
+      <p class="hint">Only for “what if” exploration. The model does not predict this.</p></div>
+  </div>
+  <div class="row"><button id="runAssay" class="primary">Show possible assay readings</button><button id="openLab">Open in virtual spectrophotometer (advanced)</button></div>
+  <div id="assayOut" class="hidden">
+    <div class="metrics" id="assayMetrics"></div>
+    <div id="assayChart"></div>
+    <div class="scroll" id="assayTable"></div>
+    <div class="warn"><ul id="assayNotes"></ul></div>
+  </div>
+</section>
+
+<section class="card hidden" id="step4">
+  <div class="step"><b>4</b><h2>Compare predictions with real measurements</h2></div>
+  <p class="muted">Age your water as defined in Step 1, take samples at several aging times, and measure reactive silica the same way each time. Paste or load a CSV with headers <code>aging_time_h,measured_reactive</code> (optional <code>measured_total,sample_id</code>). The model is <b>not refitted</b>, so this is a real test of the prediction.</p>
+  <div class="grid">
+    <div><label for="measFile">CSV file</label><input id="measFile" type="file" accept=".csv,text/csv"></div>
+    <div><label for="measUnit">Units of measured values</label><select id="measUnit"><option value="">Same as Step 1</option><option value="mg/L SiO2">mg/L as SiO₂</option><option value="mg/L Si">mg/L as Si</option><option value="mmol/L">mmol/L Si</option></select></div>
+  </div>
+  <label for="measCsv">Measurements</label>
+  <textarea id="measCsv" placeholder="aging_time_h,measured_reactive,measured_total,sample_id&#10;0,250,250,A&#10;24,248,,A"></textarea>
+  <div class="row"><button id="runCompare" class="primary">Compare with prediction</button><button id="measTemplate">Download template</button><button id="measSynthetic">Load SYNTHETIC demonstration data</button></div>
+  <div id="compareOut" class="hidden">
+    <div class="metrics" id="compareMetrics"></div>
+    <div id="compareChart"></div>
+    <div class="scroll" id="compareTable"></div>
+    <div class="warn"><ul id="compareNotes"></ul></div>
+  </div>
+</section>
+
+<section class="card small muted">
+  <h3>What this application can and cannot tell you</h3>
+  <p><b>Can:</b> whether reactive silica is above solubility; a literature-benchmarked estimate of how reactive silica declines with aging time at fixed pH, temperature and ionic strength; mass accounting of the converted amount; a range of possible molybdate readings.</p>
+  <p><b>Cannot:</b> time-resolved oligomer amounts, particle size or number, settling or filtration, deposits on membranes, effects of metals or antiscalants, or a calibrated assay response for converted silica. Measured colour kinetics alone do not establish antiscalant effectiveness or RO protection.</p>
+  <p>Models: Scott et al. (2024) rate-law form (provisional, corrigendum partly verified); Gunnarsson &amp; Arnórsson (2000) solubility; Jiji &amp; Labbez (2025) 25 °C equilibrium constants. See SCIENCE_V10.md.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C={blue:'#176c9a',teal:'#16857e',gold:'#a8741f',red:'#b04848',gray:'#7f8f99',purple:'#6a55b0'};
+const UNIT={'mg/L SiO2':[1,'mg/L as SiO₂'],'mg/L Si':[60.0843/28.0855,'mg/L as Si'],'mmol/L':[60.0843,'mmol/L Si']};
+let fateResult=null,assayResult=null,compareResult=null;
+// Three significant figures: model outputs do not justify more.
+function fmt(x,d=3){if(x==null||x==='')return '—';if(typeof x!=='number')return String(x);if(!Number.isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);if(a>=1000)return Math.round(x).toLocaleString();return Number(x.toPrecision(d)).toLocaleString(undefined,{maximumSignificantDigits:d})}
+function hrs(h){if(h==null)return '—';if(h<1)return fmt(h*60,2)+' min';return fmt(h,3)+' h'}
+async function api(path,data){const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let a;try{a=await r.json()}catch{throw Error('Server returned an unreadable response ('+r.status+').')}if(!r.ok)throw Error(a.error||r.statusText);return a}
+async function action(btn,fn){$('error').style.display='none';btn.disabled=true;try{await fn()}catch(e){$('error').textContent=e.message;$('error').style.display='block'}finally{btn.disabled=false}}
+function download(name,text,type='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function toCsv(rows,meta=[]){if(!rows.length)return '';const keys=[...new Set(rows.flatMap(Object.keys))],cell=v=>{v=v??'';return /[",\n]/.test(String(v))?'"'+String(v).replaceAll('"','""')+'"':String(v)};return meta.map(m=>'# '+m).join('\n')+(meta.length?'\n':'')+keys.join(',')+'\n'+rows.map(r=>keys.map(k=>cell(r[k])).join(',')).join('\n')}
+function table(id,rows,cols){$(id).innerHTML='<table><thead><tr>'+cols.map(c=>`<th class="${c.num?'num':''}">${esc(c.label)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>{const v=c.f?c.f(r):r[c.k];return `<td class="${c.num?'num':''}">${c.html?v:esc(c.num?fmt(v):v)}</td>`}).join('')+'</tr>').join('')+'</tbody></table>'}
+function params(){const o={unit:$('unit').value};for(const k of ['total','initial_reactive','ph','temp','ionic','hours','seed','mult'])o[k]=$(k).value;return o}
+function niceTicks(lo,hi,n=5){const span=hi-lo||1,step0=span/n,mag=10**Math.floor(Math.log10(step0)),step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=step0);const out=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9*span;v+=step)out.push(+v.toPrecision(12));return out}
+// Generic SVG line chart with optional bands and log(1+x) axis.
+function chart(id,rows,o){const W=900,H=340,L=74,R=18,T=16,B=58;const lg=o.log;const tx=v=>lg?Math.log10(1+ +v):+v;
+  const xs=rows.map(r=>tx(r[o.x]));let x0=Math.min(...xs),x1=Math.max(...xs);if(x1===x0)x1=x0+1;
+  let ys=[];for(const s of o.series){for(const r of rows){for(const k of [s.k,...(s.band||[])])if(k&&r[k]!=null&&Number.isFinite(+r[k]))ys.push(+r[k])}}
+  for(const p of (o.points||[]))for(const r of p.rows)ys.push(+r[p.y]);
+  if(!ys.length){$(id).innerHTML='<p class="muted">No values to plot.</p>';return}
+  let y0=Math.min(0,...ys),y1=Math.max(...ys)*1.08||1;const X=v=>L+(tx(v)-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);
+  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.ylabel)} versus ${esc(o.xlabel)}">`;
+  for(const v of niceTicks(y0,y1))s+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#e3eaf0"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#4d6070">${fmt(v)}</text>`;
+  let xt=lg?[0,.01,.1,1,10,100,1000].filter(v=>tx(v)>=x0-1e-9&&tx(v)<=x1+1e-9):niceTicks(x0,x1,6);
+  if(lg){const hi=Math.pow(10,x1)-1;if(!xt.includes(hi))xt.push(+hi.toPrecision(3))}
+  // Drop ticks that would overlap (<34 px apart), keeping the last (end of duration).
+  xt=xt.sort((a,b)=>a-b);{const keep=[];for(let i=xt.length-1;i>=0;i--)if(!keep.length||X(keep.at(-1))-X(xt[i])>=34)keep.push(xt[i]);xt=keep.reverse()}
+  for(const v of xt)s+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#f0f4f7"/><text x="${X(v)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="#4d6070">${fmt(v)}</text>`;
+  s+=`<path d="M${L} ${T}V${H-B}H${W-R}" stroke="#7f949f" fill="none"/>`;
+  for(const se of o.series)if(se.band){const pts=rows.filter(r=>r[se.band[0]]!=null&&r[se.band[1]]!=null);if(pts.length)s+=`<path fill="${se.color}" opacity="${se.bandOpacity||.18}" d="M${pts.map(r=>X(r[o.x])+','+Y(r[se.band[1]])).join('L')}L${pts.slice().reverse().map(r=>X(r[o.x])+','+Y(r[se.band[0]])).join('L')}Z"><title>${esc(se.bandLabel||se.label+' range')}</title></path>`}
+  for(const se of o.series)if(se.k){const pts=rows.filter(r=>r[se.k]!=null&&Number.isFinite(+r[se.k]));if(pts.length)s+=`<path fill="none" stroke="${se.color}" stroke-width="${se.w||2.4}" ${se.dash?`stroke-dasharray="${se.dash}"`:''} d="M${pts.map(r=>X(r[o.x])+','+Y(r[se.k])).join('L')}"><title>${esc(se.label)}</title></path>`}
+  for(const p of (o.points||[]))for(const r of p.rows)s+=`<circle cx="${X(r[p.x])}" cy="${Y(r[p.y])}" r="4.5" fill="${p.color}" stroke="#fff"><title>${esc(p.label)}: ${fmt(+r[p.y])} at ${fmt(+r[p.x])}</title></circle>`;
+  s+=`<text x="${(L+W-R)/2}" y="${H-12}" text-anchor="middle" font-size="13" fill="#203747">${esc(o.xlabel)}</text><text transform="translate(16 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="13" fill="#203747">${esc(o.ylabel)}</text></svg>`;
+  const leg=o.series.flatMap(se=>[se.k?`<span><i class="${se.dash?'dash':''}" style="border-color:${se.color}"></i>${esc(se.label)}</span>`:'',se.band?`<span><i class="band" style="background:${se.color}"></i>${esc(se.bandLabel||se.label+' range')}</span>`:'']).concat((o.points||[]).map(p=>`<span><i style="border-color:${p.color};border-top-width:9px;width:9px;border-radius:50%"></i>${esc(p.label)}</span>`));
+  $(id).innerHTML=s+'<div class="legend">'+leg.join('')+'</div>'}
+function conversionHint(){const u=$('unit').value,v=+$('total').value;if(!Number.isFinite(v)||$('total').value===''){$('conversion').textContent='';return}const sio2=v*UNIT[u][0];$('conversion').textContent=`= ${fmt(sio2,4)} mg/L as SiO₂ = ${fmt(sio2/UNIT['mg/L Si'][0],4)} mg/L as Si = ${fmt(sio2/60.0843,4)} mmol/L Si`}
+['unit','total'].forEach(k=>$(k).addEventListener('input',conversionHint));conversionHint();
+$('initial_reactive').addEventListener('input',()=>{const m=$('initial_reactive').value!=='';$('reactiveChip').className='chip '+(m?'c-input':'c-assumed');$('reactiveChip').textContent=m?'you supply':'assumed = total'});
+$('loadGuided').onclick=()=>{Object.entries({unit:'mg/L SiO2',total:250,initial_reactive:'',ph:7,temp:25,ionic:.1,hours:24,seed:.1,mult:1}).forEach(([k,v])=>$(k).value=v);$('initial_reactive').dispatchEvent(new Event('input'));conversionHint();$('run').scrollIntoView({behavior:'smooth',block:'center'})};
+
+function scaled(rows,f,keys){return rows.map(r=>{const o={...r};for(const k of keys)if(o[k]!=null)o[k]=o[k]*f;return o})}
+const FATE_KEYS=['total_mg_L','reactive_mg_L','reactive_low_mg_L','reactive_high_mg_L','converted_mg_L','converted_low_mg_L','converted_high_mg_L','preexisting_nonreactive_mg_L','solubility_mg_L','mass_balance_error_mg_L'];
+function renderFate(){const d=fateResult,f=d.factor_from_sio2,u=d.display_label,rows=scaled(d.rows,f,FATE_KEYS),end=rows.at(-1),m=d.metrics,s=d.start;
+  $('headline').textContent=d.headline;
+  const cards=[['Starting total silica',fmt(s.total*f),u,'c-input','you supply'],['Starting reactive silica',fmt(s.reactive*f),u,s.reactive_assumed?'c-assumed':'c-input',s.reactive_assumed?'assumed = total':'you supply'],
+    [`Reactive after ${hrs(s.hours)}`,fmt(end.reactive_mg_L),`${u} · seed range ${fmt(end.reactive_low_mg_L)}–${fmt(end.reactive_high_mg_L)}`,'c-predicted','predicted'],
+    [`Converted after ${hrs(s.hours)}`,fmt(end.converted_mg_L),u+' · polymerized / colloidal','c-inferred','inferred'],
+    ['Solubility (reactive silica)',fmt(end.solubility_mg_L),u+' · amorphous silica','c-predicted','calculated'],
+    ['Saturation ratio',fmt(m.saturation_ratio),'>1 means conversion is possible','c-predicted','calculated'],
+    ['Time to 10% conversion',m.time_to_10pct_h!=null?hrs(m.time_to_10pct_h):(m.extended_time_to_10pct_h?'> '+hrs(s.hours):'not reached'),m.time_to_10pct_h==null&&m.extended_time_to_10pct_h?'model: ~'+hrs(m.extended_time_to_10pct_h)+' if aged longer':'central seed assumption','c-predicted','predicted']];
+  $('metrics').innerHTML=cards.map(([n,v,unit,c,t])=>`<div class="metric"><small>${esc(n)} <span class="chip ${c}">${esc(t)}</span></small><strong>${esc(v)}</strong><small>${esc(unit)}</small></div>`).join('');
+  drawFate();
+  const cps=rows.filter(r=>r.checkpoint);$('atTime').innerHTML=cps.map((r,i)=>`<option value="${i}">${hrs(r.aging_time_h)}</option>`).join('');$('atTime').value=cps.length-1;renderAccounting();
+  $('ageSel').innerHTML=cps.map(r=>`<option value="${r.aging_time_h}">${hrs(r.aging_time_h)}</option>`).join('');$('ageSel').value=String(cps.at(-1).aging_time_h);
+  table('checkpointTable',cps,[{label:'Aging time',f:r=>hrs(r.aging_time_h)},{label:`Total (${u})`,k:'total_mg_L',num:1},{label:`Reactive (${u}) · predicted`,k:'reactive_mg_L',num:1},{label:'Reactive seed range',f:r=>fmt(r.reactive_low_mg_L)+' – '+fmt(r.reactive_high_mg_L),num:1},{label:`Converted (${u}) · inferred`,k:'converted_mg_L',num:1},{label:`Pre-existing non-reactive (${u})`,k:'preexisting_nonreactive_mg_L',num:1},{label:'Mass balance error',f:r=>Math.abs(r.mass_balance_error_mg_L)<1e-9?'0':fmt(r.mass_balance_error_mg_L),num:1}]);
+  const chipFor={'input':'c-input','predicted':'c-predicted','inferred':'c-inferred','unavailable':'c-unavailable','not modeled':'c-not','assumed zero':'c-assumed'};
+  table('categories',d.categories,[{label:'Silica category',k:'category'},{label:'Status',f:r=>`<span class="chip ${chipFor[r.status]||''}" style="margin:0">${esc(r.status)}</span>`,html:1},{label:'Basis in this application',k:'basis'}]);
+  const o=d.oligomer_equilibrium_snapshot;$('oligomers').innerHTML=o?`<p class="small muted"><b>25 °C equilibrium snapshot, not a time prediction:</b> if the starting reactive silica reached molecular equilibrium among monomer–tetramer (with solids suppressed), the Jiji &amp; Labbez constants place about ${fmt(o.oligomer_percent,2)}% of it in dimers–tetramers (${fmt(o.oligomer_mg_L*f)} ${esc(u)}). Small oligomers generally still react with molybdate, more slowly than monomer (Alexander 1953), so they are likely counted within “reactive” to a method-dependent degree. This is not resolved by the application.</p>`:'<p class="small muted">Oligomer equilibrium snapshot unavailable: the constants apply only at exactly 25 °C and ionic strength ≤ 0.5.</p>';
+  table('checks',d.checks,[{label:'Check',k:'check'},{label:'Result',f:r=>r.within?'<span class="chip c-predicted" style="margin:0">within</span>':'<span class="chip c-unavailable" style="margin:0">outside</span>',html:1},{label:'Detail',k:'detail'}]);
+  if(d.neighbours.length){$('neighbours').innerHTML='<p class="small muted">Literature runs at similar temperature and pH (mg/kg ≈ mg/L as SiO₂). RMSE is the typical gap between the model and those published measurements over the whole run: a rough, empirical indication of error size, not a confidence interval for your water.</p><div class="scroll" id="nbTable"></div>';table('nbTable',d.neighbours,[{label:'Run',k:'run_id'},{label:'°C',k:'temp_C',num:1},{label:'pH',k:'pH',num:1},{label:'I (mol/kg)',k:'ionic_mol_kg',num:1},{label:'Start (mg/kg SiO₂)',k:'initial_mg_kg',num:1},{label:'Duration (h)',k:'duration_h',num:1},{label:'RMSE (mg/kg)',k:'rmse_mg_kg',num:1},{label:'Bias (pred − obs)',k:'bias_mg_kg',num:1},{label:'Role',k:'split'}])}else $('neighbours').innerHTML='';
+  $('fateWarnings').innerHTML=d.warnings.map(w=>`<li>${esc(w)}</li>`).join('');
+  for(const id of ['step2','step3','step4'])$(id).classList.remove('hidden')}
+function drawFate(){const d=fateResult;if(!d)return;const f=d.factor_from_sio2,u=d.display_label,rows=scaled(d.rows,f,FATE_KEYS);const pre=rows[0].preexisting_nonreactive_mg_L>0;
+  chart('fateChart',rows,{x:'aging_time_h',log:$('xscale').value==='log',xlabel:'Aging time (hours) — how long the water has been sitting',ylabel:'Silica ('+u+')',series:[
+    {k:'total_mg_L',label:'Total silica (conserved)',color:C.gray,dash:'7 5',w:2},
+    {k:'solubility_mg_L',label:'Solubility of amorphous silica',color:C.red,dash:'2 4',w:1.8},
+    {k:'reactive_mg_L',label:'Reactive (dissolved) silica — predicted',color:C.blue,band:['reactive_low_mg_L','reactive_high_mg_L'],bandLabel:'Reactive: seed ÷10 to ×10'},
+    {k:'converted_mg_L',label:'Converted to polymer/colloid — inferred',color:C.teal,band:['converted_low_mg_L','converted_high_mg_L'],bandLabel:'Converted: seed range'},
+    ...(pre?[{k:'preexisting_nonreactive_mg_L',label:'Non-reactive at start (you supplied)',color:C.gold,dash:'4 3'}]:[])]})}
+function renderAccounting(){const d=fateResult;if(!d)return;const f=d.factor_from_sio2,u=d.display_label,cps=scaled(d.rows,f,FATE_KEYS).filter(r=>r.checkpoint),r=cps[+$('atTime').value];if(!r)return;
+  const parts=[['Reactive (predicted)',r.reactive_mg_L,C.blue],['Converted (inferred)',r.converted_mg_L,C.teal],['Non-reactive at start',r.preexisting_nonreactive_mg_L,C.gold]].filter(p=>p[1]>0);
+  $('accounting').innerHTML=`<div class="bar">${parts.map(([n,v,c])=>`<div style="flex:${v};background:${c}" title="${esc(n)}: ${fmt(v)} ${esc(u)}">${v/r.total_mg_L>.12?esc(n)+' '+fmt(v):''}</div>`).join('')}</div><p class="small">At ${hrs(r.aging_time_h)}: ${parts.map(([n,v])=>`${esc(n)} ${fmt(v)}`).join(' + ')} = <b>${fmt(parts.reduce((a,p)=>a+p[1],0))}</b> ${esc(u)} (total entered: ${fmt(r.total_mg_L)}).</p>`}
+$('atTime').onchange=renderAccounting;$('xscale').onchange=drawFate;
+$('run').onclick=()=>action($('run'),async()=>{fateResult=await api('fate',params());assayResult=null;compareResult=null;$('assayOut').classList.add('hidden');$('compareOut').classList.add('hidden');renderFate();$('step2').scrollIntoView({behavior:'smooth'})});
+$('exportFate').onclick=()=>{if(!fateResult)return;const d=fateResult,f=d.factor_from_sio2,s=d.start;download('silica_fate_prediction.csv',toCsv(scaled(d.rows,f,FATE_KEYS).map(r=>({...r,concentration_unit:d.display_unit})),[`SilicaLab V0.10 model prediction (not measurement). Concentrations in ${d.display_unit}; aging_time_h in hours.`,`Inputs: total=${s.total*f} reactive=${s.reactive*f} (${s.reactive_assumed?'assumed':'supplied'}) pH=${s.ph} T=${s.temp} C I=${s.ionic} mol/kg seed=${s.seed} mult=${s.mult}`,`Seed range uses ${d.seeds.join(', ')} mg/L; not a confidence interval.`]))};
+$('exportFateJson').onclick=()=>fateResult&&download('silica_fate_prediction.json',JSON.stringify(fateResult,null,2),'application/json');
+
+function assayParams(){return {...params(),aging_time_h:$('ageSel').value,k_reactive:$('k_reactive').value,rate_source:$('rate_source').value,assay_duration_min:$('assay_duration_min').value,k_other:$('k_other').value}}
+const ASSAY_KEYS=['reactive_response_mg_L','lower_bound_mg_L','upper_bound_mg_L','assumed_scenario_mg_L'];
+$('runAssay').onclick=()=>action($('runAssay'),async()=>{if(!fateResult)throw Error('Run Step 2 first.');assayResult=await api('fate/assay',assayParams());const d=assayResult,f=d.factor_from_sio2,u=d.display_label,rows=scaled(d.rows,f,ASSAY_KEYS);
+  $('assayMetrics').innerHTML=[['Aging time of sample',hrs(d.aging_time_h),'clock 1','c-input','you chose'],['Reactive silica in sample',fmt(d.reactive_mg_L*f),u,'c-predicted','predicted'],['Converted + non-reactive',fmt((d.converted_mg_L+d.preexisting_nonreactive_mg_L)*f),u+' · assay response unknown','c-unavailable','response unknown'],['Reactive-silica rate',fmt(d.k_reactive)+' min⁻¹',d.rate_source==='calibrated'?'your calibrated value':'illustrative, not your assay',d.rate_source==='calibrated'?'c-input':'c-assumed',d.rate_source==='calibrated'?'you supply':'illustrative']].map(([n,v,unit,c,t])=>`<div class="metric"><small>${esc(n)} <span class="chip ${c}">${esc(t)}</span></small><strong>${esc(v)}</strong><small>${esc(unit)}</small></div>`).join('');
+  chart('assayChart',rows,{x:'assay_time_min',xlabel:'Assay time (minutes after adding molybdate reagent) — one sample',ylabel:'Apparent silica reading ('+u+')',series:[
+    {label:'Possible readings (converted silica response unknown)',color:C.purple,band:['lower_bound_mg_L','upper_bound_mg_L'],bandLabel:'Possible readings: converted silica gives no colour (bottom) … full colour at once (top)',bandOpacity:.14},
+    {k:'reactive_response_mg_L',label:'Reading from reactive silica alone (lower bound)',color:C.blue},
+    ...(d.k_other!=null?[{k:'assumed_scenario_mg_L',label:`Scenario: converted silica rate ${fmt(d.k_other)} min⁻¹ (YOUR assumption)`,color:C.gold,dash:'7 5'}]:[])]});
+  table('assayTable',scaled(d.endpoints,f,ASSAY_KEYS),[{label:'Read at (min)',k:'assay_time_min',num:1},{label:`Lower bound (${u})`,k:'lower_bound_mg_L',num:1},{label:`Upper bound (${u})`,k:'upper_bound_mg_L',num:1},...(d.k_other!=null?[{label:`Assumed scenario (${u})`,k:'assumed_scenario_mg_L',num:1}]:[])]);
+  $('assayNotes').innerHTML=d.notes.map(n=>`<li>${esc(n)}</li>`).join('');$('assayOut').classList.remove('hidden')});
+$('openLab').onclick=()=>{if(!assayResult){$('error').textContent='Show possible assay readings first.';$('error').style.display='block';return}const d=assayResult,q=new URLSearchParams({from:'fate',fast:d.reactive_mg_L.toPrecision(6),slow:0,nonreactive:(d.converted_mg_L+d.preexisting_nonreactive_mg_L).toPrecision(6),k_fast:d.k_reactive,aging_time_h:d.aging_time_h});window.location='/assay?'+q};
+
+$('measFile').onchange=async()=>{$('measCsv').value=await $('measFile').files[0].text()};
+$('measTemplate').onclick=()=>download('aging_measurements_template.csv','aging_time_h,measured_reactive,measured_total,sample_id\n0,,,\n');
+$('measSynthetic').onclick=()=>{$('measCsv').value='# SYNTHETIC demonstration values, not measurements\naging_time_h,measured_reactive,measured_total,sample_id\n0,251,250,SYNTHETIC\n4,250,,SYNTHETIC\n8,247,,SYNTHETIC\n24,241,249,SYNTHETIC\n'};
+$('runCompare').onclick=()=>action($('runCompare'),async()=>{if(!fateResult)throw Error('Run Step 2 first.');const text=$('measCsv').value.split('\n').filter(l=>!l.trim().startsWith('#')).join('\n');compareResult=await api('fate/compare',{...params(),csv:text,measured_unit:$('measUnit').value||$('unit').value});
+  const d=compareResult,f=d.factor_from_sio2,u=d.display_label,K=['measured_mg_L','predicted_mg_L','residual_mg_L','predicted_low_mg_L','predicted_high_mg_L','measured_total_mg_L'],rows=scaled(d.rows,f,K);
+  $('compareMetrics').innerHTML=[['Measurements',d.n,'points'],['RMSE (measured vs predicted)',fmt(d.rmse_mg_L*f),u],['Mean residual (bias)',fmt(d.bias_mg_L*f),u+' · + means measured above model'],['“No change” RMSE',fmt(d.no_change_rmse_mg_L*f),u+' · if nothing happened'],['Inside seed range',fmt(100*d.fraction_within_seed_range,3)+'%','descriptive only']].map(([n,v,unit])=>`<div class="metric"><small>${esc(n)}</small><strong>${esc(v)}</strong><small>${esc(unit)}</small></div>`).join('');
+  const curve=scaled(fateResult.rows,fateResult.factor_from_sio2,FATE_KEYS).filter(r=>r.aging_time_h<=Math.max(...d.rows.map(x=>x.aging_time_h))*1.05||r.aging_time_h===0);
+  chart('compareChart',curve,{x:'aging_time_h',log:$('xscale').value==='log',xlabel:'Aging time (hours)',ylabel:'Reactive silica ('+u+')',series:[{k:'reactive_mg_L',label:'Model prediction (not refitted)',color:C.blue,band:['reactive_low_mg_L','reactive_high_mg_L'],bandLabel:'Seed ÷10 to ×10'}],points:[{rows,x:'aging_time_h',y:'measured_mg_L',color:C.gold,label:'Your measurements'}]});
+  table('compareTable',rows,[{label:'Row',k:'row'},{label:'Sample',k:'sample_id'},{label:'Aging time',f:r=>hrs(r.aging_time_h)},{label:`Measured (${u})`,k:'measured_mg_L',num:1},{label:`Predicted (${u})`,k:'predicted_mg_L',num:1},{label:'Residual',k:'residual_mg_L',num:1},{label:'In seed range',f:r=>r.within_seed_range?'yes':'no'}]);
+  $('compareNotes').innerHTML=d.notes.map(n=>`<li>${esc(n)}</li>`).join('');$('compareOut').classList.remove('hidden')});
+</script>
+</body>
+</html>
